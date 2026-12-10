@@ -24,6 +24,30 @@
           "value": "该判据通过任意二叉余树上的整系数多项式运算判断连通余图的普通距离整谱性。"
         }
       },
+      "review": {
+        "boundary_cases": "The one-vertex graph is covered by the leaf with zero spectral value and product X. At larger orders a connected cotree has a join at the root. Internal union nodes may represent disconnected induced subgraphs of the full graph.",
+        "correspondence": {
+          "conclusion": "Every eligible graph has a compatible representation and, for every compatible binary cotree, its ordinary distance spectrum is integral exactly when the first polynomial divides the bounded integer-root product.",
+          "correspondence": "The paper requests a characterization without prescribing a formula. The frozen target formulates a test that uses the tree labels and leaf count, with the real matrix eigenvalue predicate on one side and integer polynomial divisibility on the other.",
+          "definitions": "Section 1.1 defines cographs and their cotrees. Section 2 supplies the shortest-path distance matrix. The frozen manuscript then defines the binary-tree polynomial pair and integer polynomial product used in the criterion.",
+          "hypotheses": "The graph is finite, simple, undirected, connected and induced-P4-free. A compatible tree represents it by graph isomorphism and has a leaf or join at the root.",
+          "reviewer": "site-review-Zd8pbzWUpmnLt1OAt-6WAZrRsACSebLW_VrO65q0fW8",
+          "scope": "The target covers general connected cographs for ordinary distance. The C-graph specialization coincides with the ordinary-distance integrality clause of Problem 14.6 and the other matrix families in Problem 14.1 are independent.",
+          "source_statement": "The last sentence of Open Problem 14.1 in arXiv:2611.06981v1 asks for the ordinary-distance analogue of a necessary and sufficient integrality characterization. This target takes the general cograph branch and uses the Section 2 connectedness convention."
+        },
+        "dependencies": "Mathematical dependencies are the cograph decomposition, diameter bound and distance identity in the survey, the block determinant identity for the recurrence, and the integer-root argument. The target imports Mathlib and states the obligation as wishpool_target_prop.",
+        "domains": "Finite simple graphs are indexed by a finite vertex type. Distance eigenvalues are real, integrality uses the inclusion of integers into the reals, and both cotree polynomials and divisibility are taken over the integers.",
+        "evidence": {
+          "audit_sha256": "1b13971971486c6f911348aaab60a17d4cabb01e5f5604f26ab53a738d916e6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "16838edd2876c83d59a10848c620b79fa20cba46a95899cae13790d6822ebc45"
+        },
+        "nonvacuity": "The existence conjunct prevents an empty quantification over representing trees. The singleton and the join of two leaves give eligible cases, and the three-vertex path is an eligible graph with a nonintegral distance spectrum.",
+        "preparer": "site-publication-2b734ba5817b77a50ec89c6083096a0a3f32d902",
+        "reviewer": "site-review-Zd8pbzWUpmnLt1OAt-6WAZrRsACSebLW_VrO65q0fW8",
+        "source_sha256": "82aabb740931a0c4e37373b840813d1d76ebdbd2965cc32d8bb147709ae355ca",
+        "target_digest": "2164360fac0281027aa23fe04f783bf6e068b56d685806ed6c5440dea1ecb9f0"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "2b734ba5817b77a50ec89c6083096a0a3f32d902",
         "sha256": "82aabb740931a0c4e37373b840813d1d76ebdbd2965cc32d8bb147709ae355ca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2164360fac0281027aa23fe04f783bf6e068b56d685806ed6c5440dea1ecb9f0"
     }
   }
