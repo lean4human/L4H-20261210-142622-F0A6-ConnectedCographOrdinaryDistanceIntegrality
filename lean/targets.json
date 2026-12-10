@@ -33,11 +33,11 @@
         "locator": "§14, Open Problem 14.1, printed p. 22, the last sentence as applied to the ordinary distance matrix of general cographs. The opening paragraph of §2 imposes connectivity for distance-type matrices.",
         "path": "README.md",
         "prior_credit": "Manna, Mandal, and Tura posed this characterization and gave the connected-cograph distance identity and local spectral results. TrureTuring’s registered_result treats the C-graph subclass through its creation-block quotient.\n\nManna、Mandal 和 Tura 提出该刻画问题，并给出连通余图的距离矩阵恒等式及局部谱结果。TrureTuring 的 registered_result 通过创建块商矩阵处理 C-图子类。",
-        "revision": "2b734ba5817b77a50ec89c6083096a0a3f32d902",
-        "sha256": "82aabb740931a0c4e37373b840813d1d76ebdbd2965cc32d8bb147709ae355ca"
+        "revision": "e70effa86f95a1dfd9c60f70d2c5f65a7b5af5d2",
+        "sha256": "b2d1ab34059c661d38588c6b90cbe58deb768b6133b05a2eb52539d3474e96f2"
       },
       "state": "preparing",
-      "target_digest": "2164360fac0281027aa23fe04f783bf6e068b56d685806ed6c5440dea1ecb9f0"
+      "target_digest": "7a456251439cb3ab32d0a9634ac5ee08f54f947b1ecb2f5fbbd68469a9ac61f4"
     }
   }
 }
