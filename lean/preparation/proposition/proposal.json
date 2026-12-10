@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A cograph is a finite simple undirected graph with no induced path $P_4$ on four vertices. The connected class includes the one-vertex graph.",
+      "id": "finite-connected-cograph",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    G.Connected → IsEmpty (SimpleGraph.pathGraph 4 ↪g G) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary distance matrix is $D(G)=(d_G(u,v))_{u,v\\in V(G)}$, where $d_G(u,v)$ is shortest-path length and $d_G(u,u)=0$. Its eigenvalues are real because $D(G)$ is symmetric.",
+      "id": "ordinary-distance-spectrum",
+      "lean_fragment": "noncomputable def MannaMandalTuraDistanceIntegrality.distanceMatrix {V : Type}\n    (G : SimpleGraph V) : Matrix V V ℝ :=\n  fun u v => (G.dist u v : ℝ)\n\ndef MannaMandalTuraDistanceIntegrality.DistanceIntegral {V : Type} [Fintype V]\n    (G : SimpleGraph V) : Prop :=\n  ∀ λ : ℝ, Module.End.HasEigenvalue\n    (Matrix.mulVecLin (MannaMandalTuraDistanceIntegrality.distanceMatrix G)) λ →\n    ∃ k : ℤ, λ = (k : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean goal formalizes the following criterion in terms of the cotree. Every finite connected cograph $G$ admits a binary cotree $T$ with a single leaf or a join at the root.",
+      "id": "binary-cotree-representation",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    G.Connected → IsEmpty (SimpleGraph.pathGraph 4 ↪g G) →\n      (∃ T : MannaMandalTuraDistanceIntegrality.Cotree,\n        T.HasConnectedRoot ∧ Nonempty (T.graph ≃g G)) ∧\n      (∀ T : MannaMandalTuraDistanceIntegrality.Cotree,\n        T.HasConnectedRoot → Nonempty (T.graph ≃g G) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each leaf put $(P,S)=(x,1)$ in $\\mathbb Z[x]^2$. At an internal node with child pairs $(P_L,S_L)$ and $(P_R,S_R)$, take $c=2$ for a disjoint union and $c=1$ for a join, and set\n$$\n\\begin{aligned}\nP&=P_LP_R-c^2S_LS_R,\\\\\nS&=S_LP_R+P_LS_R+2cS_LS_R.\n\\end{aligned}\n$$",
+      "id": "cotree-polynomial-pair",
+      "lean_fragment": "private noncomputable def MannaMandalTuraDistanceIntegrality.combine\n    (c : ℤ) (left right : ℤ[X] × ℤ[X]) : ℤ[X] × ℤ[X] :=\n  let cross := C c\n  (left.1 * right.1 - cross ^ 2 * left.2 * right.2,\n    left.2 * right.1 + left.1 * right.2 + 2 * cross * left.2 * right.2)\n\nnoncomputable def MannaMandalTuraDistanceIntegrality.Cotree.polynomials :\n    MannaMandalTuraDistanceIntegrality.Cotree → ℤ[X] × ℤ[X]\n  | .leaf => (X, 1)\n  | .union left right =>\n    MannaMandalTuraDistanceIntegrality.combine 2\n      (MannaMandalTuraDistanceIntegrality.Cotree.polynomials left)\n      (MannaMandalTuraDistanceIntegrality.Cotree.polynomials right)\n  | .join left right =>\n    MannaMandalTuraDistanceIntegrality.combine 1\n      (MannaMandalTuraDistanceIntegrality.Cotree.polynomials left)\n      (MannaMandalTuraDistanceIntegrality.Cotree.polynomials right)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_T$ be the first polynomial at the root, let $n$ be the number of leaves, and set $B=2(n-1)$. Prove that for every such cotree of $G$, the ordinary distance spectrum of $G$ is integral if and only if\n$$\nP_T(x)\\ \\Bigm|\\ \\prod_{k=-B}^{B}(x-k)^n\\qquad\\text{in }\\mathbb Z[x].\n$$",
+      "id": "bounded-integer-root-product",
+      "lean_fragment": "noncomputable def MannaMandalTuraDistanceIntegrality.Cotree.integerRootPolynomial\n    (T : MannaMandalTuraDistanceIntegrality.Cotree) : ℤ[X] :=\n  let n := T.leafCount\n  let B : ℕ := 2 * (n - 1)\n  ∏ k ∈ Finset.Icc (-(B : ℤ)) (B : ℤ), (X - C k) ^ n\n\ndef MannaMandalTuraDistanceIntegrality.Cotree.SatisfiesCriterion\n    (T : MannaMandalTuraDistanceIntegrality.Cotree) : Prop :=\n  T.polynomials.1 ∣ T.integerRootPolynomial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_T$ be the first polynomial at the root, let $n$ be the number of leaves, and set $B=2(n-1)$. Prove that for every such cotree of $G$, the ordinary distance spectrum of $G$ is integral if and only if\n$$\nP_T(x)\\ \\Bigm|\\ \\prod_{k=-B}^{B}(x-k)^n\\qquad\\text{in }\\mathbb Z[x].\n$$",
+      "id": "integrality-if-and-only-if",
+      "lean_fragment": "      (∀ T : MannaMandalTuraDistanceIntegrality.Cotree,\n        T.HasConnectedRoot → Nonempty (T.graph ≃g G) →\n        (MannaMandalTuraDistanceIntegrality.DistanceIntegral G ↔ T.SatisfiesCriterion))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2b734ba5817b77a50ec89c6083096a0a3f32d902",
+  "reading": {
+    "en": {
+      "contribution": "The target requires a binary cotree representation of every eligible graph and an exact characterization for every such representation. Integer polynomial arithmetic on the cotree computes the polynomial used in the divisibility test.",
+      "credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed the question and recorded the cotree decomposition, diameter bound and distance matrix identity. The frozen submission supplies the particular recurrence. The registered TrureTuring result handles the creation-block quotient for the C-graph specialization.",
+      "motivation": "Open Problem 14.1 asks for a necessary and sufficient criterion for ordinary distance integrality on connected cographs. The cotree displays the union and join structure underlying the distance entries.",
+      "statement": "Give a necessary and sufficient characterization of finite connected cographs whose ordinary distance eigenvalues are all integers.\n\nThe Lean goal formalizes the following criterion in terms of the cotree. Every finite connected cograph $G$ admits a binary cotree $T$ with a single leaf or a join at the root. At each leaf put $(P,S)=(x,1)$ in $\\mathbb Z[x]^2$. At an internal node with child pairs $(P_L,S_L)$ and $(P_R,S_R)$, take $c=2$ for a disjoint union and $c=1$ for a join, and set\n$$\n\\begin{aligned}\nP&=P_LP_R-c^2S_LS_R,\\\\\nS&=S_LP_R+P_LS_R+2cS_LS_R.\n\\end{aligned}\n$$\nLet $P_T$ be the first polynomial at the root, let $n$ be the number of leaves, and set $B=2(n-1)$. Prove that for every such cotree of $G$, the ordinary distance spectrum of $G$ is integral if and only if\n$$\nP_T(x)\\ \\Bigm|\\ \\prod_{k=-B}^{B}(x-k)^n\\qquad\\text{in }\\mathbb Z[x].\n$$",
+      "title": "Ordinary distance integrality of connected cographs (Manna–Mandal–Tura, Open Problem 14.1)"
+    },
+    "zh": {
+      "contribution": "目标要求每个符合假设的图存在二叉余树，并要求任意这种表示都满足精确的双向判据。用余树上的整系数多项式运算得到整除检验所需的多项式。",
+      "credit": "Pallabi Manna、Santanu Mandal 和 Fernando C. Tura 提出了这一问题，并记录了余树分解、直径上界和距离矩阵恒等式。本次冻结稿选用相应的多项式递推。TrureTuring 的已登记结果处理 C-图特例的创建块商矩阵。",
+      "motivation": "开放问题 14.1 要求给出连通余图普通距离整谱性的充要刻画。余树呈现了决定距离条目的不交并与联结结构。",
+      "statement": "给出有限连通余图的普通距离特征值全为整数的充要刻画。\n\nLean 目标把这一要求具体化为以下余树判据。每个有限连通余图 $G$ 都可以用二叉余树 $T$ 表示，$T$ 为单叶树或根标为联结。在每片叶上取 $\\mathbb Z[x]^2$ 中的 $(P,S)=(x,1)$。设某内部节点的两个子节点对应 $(P_L,S_L)$ 和 $(P_R,S_R)$。该节点为不交并时取 $c=2$，为联结时取 $c=1$，定义\n$$\n\\begin{aligned}\nP&=P_LP_R-c^2S_LS_R,\\\\\nS&=S_LP_R+P_LS_R+2cS_LS_R.\n\\end{aligned}\n$$\n令 $P_T$ 为根上的第一个多项式，令 $n$ 为叶数，并取 $B=2(n-1)$。证明对 $G$ 的任意这种余树，$G$ 的普通距离谱为整谱当且仅当\n$$\nP_T(x)\\ \\Bigm|\\ \\prod_{k=-B}^{B}(x-k)^n\\qquad\\text{在 }\\mathbb Z[x]\\text{ 中}.\n$$",
+      "title": "连通余图的普通距离整谱刻画（Manna–Mandal–Tura 开放问题 14.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142622-F0A6-ConnectedCographOrdinaryDistanceIntegrality",
+  "review_scope": {
+    "boundary_cases": "The one-vertex graph is covered by the leaf with zero spectral value and product X. At larger orders a connected cotree has a join at the root. Internal union nodes may represent disconnected induced subgraphs of the full graph.",
+    "correspondence": {
+      "conclusion": "Every eligible graph has a compatible representation and, for every compatible binary cotree, its ordinary distance spectrum is integral exactly when the first polynomial divides the bounded integer-root product.",
+      "correspondence": "The paper requests a characterization without prescribing a formula. The frozen target formulates a test that uses the tree labels and leaf count, with the real matrix eigenvalue predicate on one side and integer polynomial divisibility on the other.",
+      "definitions": "Section 1.1 defines cographs and their cotrees. Section 2 supplies the shortest-path distance matrix. The frozen manuscript then defines the binary-tree polynomial pair and integer polynomial product used in the criterion.",
+      "hypotheses": "The graph is finite, simple, undirected, connected and induced-P4-free. A compatible tree represents it by graph isomorphism and has a leaf or join at the root.",
+      "reviewer": "site-review-Zd8pbzWUpmnLt1OAt-6WAZrRsACSebLW_VrO65q0fW8",
+      "scope": "The target covers general connected cographs for ordinary distance. The C-graph specialization coincides with the ordinary-distance integrality clause of Problem 14.6 and the other matrix families in Problem 14.1 are independent.",
+      "source_statement": "The last sentence of Open Problem 14.1 in arXiv:2611.06981v1 asks for the ordinary-distance analogue of a necessary and sufficient integrality characterization. This target takes the general cograph branch and uses the Section 2 connectedness convention."
+    },
+    "dependencies": "Mathematical dependencies are the cograph decomposition, diameter bound and distance identity in the survey, the block determinant identity for the recurrence, and the integer-root argument. The target imports Mathlib and states the obligation as wishpool_target_prop.",
+    "domains": "Finite simple graphs are indexed by a finite vertex type. Distance eigenvalues are real, integrality uses the inclusion of integers into the reals, and both cotree polynomials and divisibility are taken over the integers.",
+    "nonvacuity": "The existence conjunct prevents an empty quantification over representing trees. The singleton and the join of two leaves give eligible cases, and the three-vertex path is an eligible graph with a nonintegral distance spectrum.",
+    "preparer": "site-publication-2b734ba5817b77a50ec89c6083096a0a3f32d902",
+    "reviewer": "site-review-Zd8pbzWUpmnLt1OAt-6WAZrRsACSebLW_VrO65q0fW8",
+    "source_sha256": "82aabb740931a0c4e37373b840813d1d76ebdbd2965cc32d8bb147709ae355ca",
+    "target_digest": "2164360fac0281027aa23fe04f783bf6e068b56d685806ed6c5440dea1ecb9f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "§14, Open Problem 14.1, printed p. 22, the last sentence as applied to the ordinary distance matrix of general cographs. The opening paragraph of §2 imposes connectivity for distance-type matrices.",
+    "path": "README.md",
+    "prior_credit": "Manna, Mandal, and Tura posed this characterization and gave the connected-cograph distance identity and local spectral results. TrureTuring’s registered_result treats the C-graph subclass through its creation-block quotient.\n\nManna、Mandal 和 Tura 提出该刻画问题，并给出连通余图的距离矩阵恒等式及局部谱结果。TrureTuring 的 registered_result 通过创建块商矩阵处理 C-图子类。",
+    "revision": "2b734ba5817b77a50ec89c6083096a0a3f32d902",
+    "sha256": "82aabb740931a0c4e37373b840813d1d76ebdbd2965cc32d8bb147709ae355ca"
+  },
+  "source_digest": "82aabb740931a0c4e37373b840813d1d76ebdbd2965cc32d8bb147709ae355ca",
+  "sources": {
+    "README.md": {
+      "sha256": "82aabb740931a0c4e37373b840813d1d76ebdbd2965cc32d8bb147709ae355ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- A binary cotree built from leaves by disjoint union and join. -/\ninductive MannaMandalTuraDistanceIntegrality.Cotree where\n  | leaf\n  | union (left right : MannaMandalTuraDistanceIntegrality.Cotree)\n  | join (left right : MannaMandalTuraDistanceIntegrality.Cotree)\n\ndef MannaMandalTuraDistanceIntegrality.Cotree.Vertex :\n    MannaMandalTuraDistanceIntegrality.Cotree → Type\n  | .leaf => Unit\n  | .union left right =>\n    MannaMandalTuraDistanceIntegrality.Cotree.Vertex left ⊕\n      MannaMandalTuraDistanceIntegrality.Cotree.Vertex right\n  | .join left right =>\n    MannaMandalTuraDistanceIntegrality.Cotree.Vertex left ⊕\n      MannaMandalTuraDistanceIntegrality.Cotree.Vertex right\n\ndef MannaMandalTuraDistanceIntegrality.Cotree.graph :\n    (T : MannaMandalTuraDistanceIntegrality.Cotree) → SimpleGraph T.Vertex\n  | .leaf => ⊥\n  | .union left right =>\n    (MannaMandalTuraDistanceIntegrality.Cotree.graph left).sum\n      (MannaMandalTuraDistanceIntegrality.Cotree.graph right)\n  | .join left right =>\n    (((MannaMandalTuraDistanceIntegrality.Cotree.graph left)ᶜ).sum\n      ((MannaMandalTuraDistanceIntegrality.Cotree.graph right)ᶜ))ᶜ\n\ndef MannaMandalTuraDistanceIntegrality.Cotree.leafCount :\n    MannaMandalTuraDistanceIntegrality.Cotree → ℕ\n  | .leaf => 1\n  | .union left right =>\n    MannaMandalTuraDistanceIntegrality.Cotree.leafCount left +\n      MannaMandalTuraDistanceIntegrality.Cotree.leafCount right\n  | .join left right =>\n    MannaMandalTuraDistanceIntegrality.Cotree.leafCount left +\n      MannaMandalTuraDistanceIntegrality.Cotree.leafCount right\n\ndef MannaMandalTuraDistanceIntegrality.Cotree.HasConnectedRoot :\n    MannaMandalTuraDistanceIntegrality.Cotree → Prop\n  | .leaf => True\n  | .union _ _ => False\n  | .join _ _ => True\n\n/-- Combine the polynomial pairs of two branches with cross distance `c`. -/\nprivate noncomputable def MannaMandalTuraDistanceIntegrality.combine\n    (c : ℤ) (left right : ℤ[X] × ℤ[X]) : ℤ[X] × ℤ[X] :=\n  let cross := C c\n  (left.1 * right.1 - cross ^ 2 * left.2 * right.2,\n    left.2 * right.1 + left.1 * right.2 + 2 * cross * left.2 * right.2)\n\nnoncomputable def MannaMandalTuraDistanceIntegrality.Cotree.polynomials :\n    MannaMandalTuraDistanceIntegrality.Cotree → ℤ[X] × ℤ[X]\n  | .leaf => (X, 1)\n  | .union left right =>\n    MannaMandalTuraDistanceIntegrality.combine 2\n      (MannaMandalTuraDistanceIntegrality.Cotree.polynomials left)\n      (MannaMandalTuraDistanceIntegrality.Cotree.polynomials right)\n  | .join left right =>\n    MannaMandalTuraDistanceIntegrality.combine 1\n      (MannaMandalTuraDistanceIntegrality.Cotree.polynomials left)\n      (MannaMandalTuraDistanceIntegrality.Cotree.polynomials right)\n\nnoncomputable def MannaMandalTuraDistanceIntegrality.Cotree.integerRootPolynomial\n    (T : MannaMandalTuraDistanceIntegrality.Cotree) : ℤ[X] :=\n  let n := T.leafCount\n  let B : ℕ := 2 * (n - 1)\n  ∏ k ∈ Finset.Icc (-(B : ℤ)) (B : ℤ), (X - C k) ^ n\n\ndef MannaMandalTuraDistanceIntegrality.Cotree.SatisfiesCriterion\n    (T : MannaMandalTuraDistanceIntegrality.Cotree) : Prop :=\n  T.polynomials.1 ∣ T.integerRootPolynomial\n\nnoncomputable def MannaMandalTuraDistanceIntegrality.distanceMatrix {V : Type}\n    (G : SimpleGraph V) : Matrix V V ℝ :=\n  fun u v => (G.dist u v : ℝ)\n\ndef MannaMandalTuraDistanceIntegrality.DistanceIntegral {V : Type} [Fintype V]\n    (G : SimpleGraph V) : Prop :=\n  ∀ λ : ℝ, Module.End.HasEigenvalue\n    (Matrix.mulVecLin (MannaMandalTuraDistanceIntegrality.distanceMatrix G)) λ →\n    ∃ k : ℤ, λ = (k : ℝ)\n\n/-- Open Problem 14.1 for the ordinary distance matrix of a general connected cograph. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    G.Connected → IsEmpty (SimpleGraph.pathGraph 4 ↪g G) →\n      (∃ T : MannaMandalTuraDistanceIntegrality.Cotree,\n        T.HasConnectedRoot ∧ Nonempty (T.graph ≃g G)) ∧\n      (∀ T : MannaMandalTuraDistanceIntegrality.Cotree,\n        T.HasConnectedRoot → Nonempty (T.graph ≃g G) →\n        (MannaMandalTuraDistanceIntegrality.DistanceIntegral G ↔ T.SatisfiesCriterion))\n",
+    "state": "preparing",
+    "target_digest": "2164360fac0281027aa23fe04f783bf6e068b56d685806ed6c5440dea1ecb9f0"
+  },
+  "target_id": "proposition"
+}
