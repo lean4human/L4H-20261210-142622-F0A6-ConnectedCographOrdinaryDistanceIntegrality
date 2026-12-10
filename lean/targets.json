@@ -24,6 +24,30 @@
           "value": "该判据通过任意二叉余树上的整系数多项式运算判断连通余图的普通距离整谱性。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectivity supplies a nonempty graph. A singleton is represented by a leaf, its distance matrix is zero, and its polynomial and the comparison product are both the indeterminate.",
+        "correspondence": {
+          "conclusion": "A valid binary cotree exists, and for every valid cotree the ordinary distance spectrum consists of integers exactly when the first root polynomial divides the prescribed product in the integer polynomial ring.",
+          "correspondence": "Sections 1.1 and 2 identify the graph class, cotree construction and distance matrix used by the target. The recursive polynomial pair and the bounded divisibility check give the precise form of the requested characterization.",
+          "definitions": "The formalization uses finite simple graphs with no induced four-vertex path, the shortest-path matrix over the reals, binary union and join cotrees, and an integer polynomial pair on each subtree.",
+          "hypotheses": "The quantified vertex type carries a Fintype instance. The graph is connected and admits no induced path graph on four vertices. Each cotree used by the criterion has a connected root and represents the graph by an isomorphism.",
+          "reviewer": "site-review-BLhqJMtpnrRHY7xN26oZx_SreqwgPIDvaVWgqUZbx-I",
+          "scope": "This is the ordinary-distance branch for all finite connected cographs, including the singleton. The C-graph creation-block problem has its own source coordinates in 14.1 and the final clause of 14.6.",
+          "source_statement": "The last sentence of Open Problem 14.1 on printed page 22 extends the requested necessary and sufficient characterization to ordinary distance spectra of general cographs. Section 2 supplies connectivity."
+        },
+        "dependencies": "The correspondence uses the cotree characterization in Section 1.1, Proposition 2.6 and equation (1) for distances, and real symmetric matrix spectra. Checking the complete formal proof requires the ordinary-distance characteristic polynomial identity and the two implications of the divisibility test.",
+        "domains": "Vertices range over finite types. Matrix entries and eigenvalues are real. Witnesses for eigenvalues are integers, and the divisibility predicate is in the ring of polynomials over the integers.",
+        "evidence": {
+          "audit_sha256": "4dd820b91fb273eb4112978a3b11c62a613c06b9f3518d53d5b9d4cb84037986",
+          "owner_pull_request": 2,
+          "proposal_sha256": "88c8531c6b88326d582831aca817352a1287c79114d8b3fc74a94b8d9ec80a2e"
+        },
+        "nonvacuity": "The existential conjunct ensures that there is a cotree to which the universal criterion applies. The archived examples give a singleton satisfying the test and a connected three-vertex path failing it.",
+        "preparer": "site-publication-e70effa86f95a1dfd9c60f70d2c5f65a7b5af5d2",
+        "reviewer": "site-review-BLhqJMtpnrRHY7xN26oZx_SreqwgPIDvaVWgqUZbx-I",
+        "source_sha256": "b2d1ab34059c661d38588c6b90cbe58deb768b6133b05a2eb52539d3474e96f2",
+        "target_digest": "7a456251439cb3ab32d0a9634ac5ee08f54f947b1ecb2f5fbbd68469a9ac61f4"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "e70effa86f95a1dfd9c60f70d2c5f65a7b5af5d2",
         "sha256": "b2d1ab34059c661d38588c6b90cbe58deb768b6133b05a2eb52539d3474e96f2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7a456251439cb3ab32d0a9634ac5ee08f54f947b1ecb2f5fbbd68469a9ac61f4"
     }
   }
