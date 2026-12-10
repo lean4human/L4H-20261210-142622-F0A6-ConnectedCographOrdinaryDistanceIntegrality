@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A graph on one vertex is connected and has no induced four-vertex path. The connectedness premise excludes the empty graph.",
+      "clause": "finite-connected-cograph",
+      "conclusion": "Every graph satisfying both hypotheses must admit the stated representation and satisfy the criterion for every compatible tree.",
+      "definitions": "An embedding of SimpleGraph.pathGraph 4 with notation ↪g preserves and reflects adjacency, so its absence excludes the induced four-vertex path.",
+      "dependencies": "The premises use Mathlib finite types, SimpleGraph.Connected and induced graph embeddings.",
+      "hypotheses": "G.Connected supplies the connectedness convention in Section 2 and the induced-path exclusion supplies the cograph condition in Section 1.1.",
+      "nonvacuity": "The one-vertex graph and the three-vertex path each satisfy both graph hypotheses.",
+      "quantifiers": "The target universally quantifies a vertex type, its finite enumeration and every simple graph on it.",
+      "scope_and_credit": "The graph class comes from Sections 1.1 and 2 of Manna, Mandal and Tura and fixes the general cograph branch of Problem 14.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self-distance is zero. A one-vertex graph has the one-by-one zero matrix and sole eigenvalue zero.",
+      "clause": "ordinary-distance-spectrum",
+      "conclusion": "The eigenvalue predicate requires that each real eigenvalue be the image of an integer. Real symmetry accounts for the entire spectrum.",
+      "definitions": "The real matrix entries are G.dist u v and Matrix.mulVecLin realizes its action on real coordinates indexed by the vertices.",
+      "dependencies": "The predicate relies on the shortest-path distance and the usual matrix eigenvalue definition in Mathlib.",
+      "hypotheses": "Finite connected simple undirected graphs give finite shortest-path distances and a real symmetric matrix.",
+      "nonvacuity": "The zero eigenvalue for the one-vertex graph gives a direct instance of the spectral predicate.",
+      "quantifiers": "For each eligible graph, DistanceIntegral ranges over every real eigenvalue of its distance matrix and asks for an integer representing it.",
+      "scope_and_credit": "Section 2 defines ordinary D and Section 6 discusses its spectrum. Other matrix versions of Problem 14.1 have separate scopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one vertex the tree is a leaf. At a union root the two nonempty child parts have no joining edges, so a connected graph of greater order has a join root.",
+      "clause": "binary-cotree-representation",
+      "conclusion": "The existential conjunct provides a nonempty class of admissible cotrees for every graph in scope.",
+      "definitions": "A leaf has vertex type Unit, a union is a graph sum, and a join complements the graph sum of the two complemented children.",
+      "dependencies": "Section 1.1 permits binary refinement by repeating a node label, and Proposition 2.6 supplies the root join for connected graphs of order at least two.",
+      "hypotheses": "A representing tree has a leaf or join root and is required to be graph-isomorphic to the given connected graph.",
+      "nonvacuity": "A join of two leaves represents the two-vertex complete graph and provides a non-singleton witness.",
+      "quantifiers": "For every graph satisfying both premises there exists a representing tree, and the next conjunct ranges over all representing trees.",
+      "scope_and_credit": "The authors give the cotree decomposition. The target makes isomorphism and quantification over binary refinements explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two leaves combine to first polynomial X squared minus one for a join and X squared minus four for a union. A union can occur strictly below the root.",
+      "clause": "cotree-polynomial-pair",
+      "conclusion": "The leaf is assigned (X,1). The two operations call the same polynomial combination with constants two and one in the stated order.",
+      "definitions": "The two coordinates are integer polynomials. C c is the constant polynomial with value c, so the first coordinate has the stated negative c-squared term and the second has the stated positive 2c term.",
+      "dependencies": "The mathematical interpretation follows from the distance identity and the determinant expansion for the two child blocks. Computation of the pair uses only polynomial operations.",
+      "hypotheses": "Adjacency across the two parts is complete at a join and absent at a union. The ambient connected cograph has diameter at most two, giving cross distances one and two respectively.",
+      "nonvacuity": "A connected cotree such as one leaf joined to a union of two leaves exercises both internal recursion rules.",
+      "quantifiers": "The recursive assignment applies to every subtree at both children of each binary operation.",
+      "scope_and_credit": "The survey provides the decomposition and distance identity. The displayed two-polynomial recurrence is the choice of characterization made in the frozen submission.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has n equal to one and B equal to zero, so the right-hand polynomial is exactly X and the divisibility holds.",
+      "clause": "bounded-integer-root-product",
+      "conclusion": "The first coordinate of T.polynomials divides the constructed product in the integer polynomial ring, in the same direction as the display.",
+      "definitions": "The leaf count is n, B is twice n minus two, and the expression multiplies (X minus C k) to the power n in the integer polynomial ring.",
+      "dependencies": "The largest absolute eigenvalue is bounded by the maximum absolute row sum. A polynomial of degree n requires at most multiplicity n per integer root.",
+      "hypotheses": "Each cotree has at least one leaf. At the connected root, the distance identity bounds each off-diagonal entry by two.",
+      "nonvacuity": "For the two-vertex complete graph the first polynomial is X squared minus one, and both integer roots occur in the index set.",
+      "quantifiers": "For each cotree the product ranges over all integers in the inclusive interval from minus B to B.",
+      "scope_and_credit": "The spectral bound uses the distance bound in Proposition 2.6. The specific product is the frozen submission’s arithmetic condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence includes singleton trees and allows repeated eigenvalues since the product uses exponent n at each integer.",
+      "clause": "integrality-if-and-only-if",
+      "conclusion": "Integrality implies divisibility by factoring the distance characteristic polynomial over the integer roots. Divisibility forces every characteristic root to belong to the displayed integer range.",
+      "definitions": "DistanceIntegral is the spectral condition on G. SatisfiesCriterion is the integer polynomial divisibility condition on the particular T.",
+      "dependencies": "The proof must identify the first root polynomial with the characteristic polynomial and transport the matrix along a graph isomorphism before using the root criterion.",
+      "hypotheses": "The leaf-or-join-root condition and existence of a graph isomorphism restrict the universal statement to representations of the given connected graph.",
+      "nonvacuity": "The singleton satisfies the equivalence with both sides true. For the three-vertex path the first polynomial has the nonintegral roots one plus and minus the square root of three, so both sides fail.",
+      "quantifiers": "Every compatible binary cotree of the same graph lies under the universal quantifier following the existence conjunct.",
+      "scope_and_credit": "This equivalence answers only the ordinary-distance characterization for general connected cographs in 14.1. The registered creation-block proof covers the separate C-graph specialization shared with 14.6.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "16838edd2876c83d59a10848c620b79fa20cba46a95899cae13790d6822ebc45",
+  "repository": "lean4human/L4H-20261210-142622-F0A6-ConnectedCographOrdinaryDistanceIntegrality",
+  "reviewer_operation": "site-review-Zd8pbzWUpmnLt1OAt-6WAZrRsACSebLW_VrO65q0fW8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of Open Problem 14.1 asks for a necessary and sufficient integrality characterization for several graph matrices and graph classes. The selected branch is the ordinary distance matrix on general cographs, with connectivity supplied by Section 2. The frozen manuscript and target cover every finite connected cograph by a binary representation and test the integrality of its entire distance spectrum, in both directions, for every compatible representation. The recurrence and bounded integer product specify the form of the answer. The matched clauses account for the hypotheses, representation, matrix, formula and equivalence of this branch. The C-graph quotient question in Problem 14.6 and the Seidel and distance signless Laplacian questions have separate coordinates.",
+  "source_digest": "82aabb740931a0c4e37373b840813d1d76ebdbd2965cc32d8bb147709ae355ca",
+  "target_id": "proposition"
+}
