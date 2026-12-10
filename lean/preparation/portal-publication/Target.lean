@@ -80,9 +80,9 @@ noncomputable def MannaMandalTuraDistanceIntegrality.distanceMatrix {V : Type}
 
 def MannaMandalTuraDistanceIntegrality.DistanceIntegral {V : Type} [Fintype V]
     (G : SimpleGraph V) : Prop :=
-  ∀ λ : ℝ, Module.End.HasEigenvalue
-    (Matrix.mulVecLin (MannaMandalTuraDistanceIntegrality.distanceMatrix G)) λ →
-    ∃ k : ℤ, λ = (k : ℝ)
+  ∀ eigenvalue : ℝ, Module.End.HasEigenvalue
+    (Matrix.mulVecLin (MannaMandalTuraDistanceIntegrality.distanceMatrix G)) eigenvalue →
+    ∃ k : ℤ, eigenvalue = (k : ℝ)
 
 /-- Open Problem 14.1 for the ordinary distance matrix of a general connected cograph. -/
 def wishpool_target_prop : Prop :=

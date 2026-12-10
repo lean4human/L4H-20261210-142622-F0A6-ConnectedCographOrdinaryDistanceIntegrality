@@ -26,6 +26,34 @@ A cograph is a finite simple undirected graph with no induced path $P_4$ on four
 
 The leaves of a binary cotree represent single vertices. Each internal node combines the graphs of its two children by disjoint union or by join. A join adds every edge between the two parts. An internal node with more than two children in a cotree can be represented by repeated binary operations with the same label. The graph at the root represents $G$ up to isomorphism.
 
+## Source attribution
+
+Authors: Pallabi Manna, Santanu Mandal, Fernando C. Tura
+
+Location: §14, Open Problem 14.1, printed p. 22, the last sentence as applied to the ordinary distance matrix of general cographs. The opening paragraph of §2 imposes connectivity for distance-type matrices.
+
+Manna, Mandal, and Tura posed this characterization and gave the connected-cograph distance identity and local spectral results. TrureTuring’s registered_result treats the C-graph subclass through its creation-block quotient.
+
+Manna、Mandal 和 Tura 提出该刻画问题，并给出连通余图的距离矩阵恒等式及局部谱结果。TrureTuring 的 registered_result 通过创建块商矩阵处理 C-图子类。
+
+Previous manuscript commit: `2b734ba5817b77a50ec89c6083096a0a3f32d902`
+
+## 中文题面
+
+给出有限连通余图的普通距离特征值全为整数的充要刻画。
+
+Lean 目标把这一要求具体化为以下余树判据。每个有限连通余图 $G$ 都可以用二叉余树 $T$ 表示，$T$ 为单叶树或根标为联结。在每片叶上取 $\mathbb Z[x]^2$ 中的 $(P,S)=(x,1)$。设某内部节点的两个子节点对应 $(P_L,S_L)$ 和 $(P_R,S_R)$。该节点为不交并时取 $c=2$，为联结时取 $c=1$，定义
+$$
+\begin{aligned}
+P&=P_LP_R-c^2S_LS_R,\\
+S&=S_LP_R+P_LS_R+2cS_LS_R.
+\end{aligned}
+$$
+令 $P_T$ 为根上的第一个多项式，令 $n$ 为叶数，并取 $B=2(n-1)$。证明对 $G$ 的任意这种余树，$G$ 的普通距离谱为整谱当且仅当
+$$
+P_T(x)\ \Bigm|\ \prod_{k=-B}^{B}(x-k)^n\qquad\text{在 }\mathbb Z[x]\text{ 中}.
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
