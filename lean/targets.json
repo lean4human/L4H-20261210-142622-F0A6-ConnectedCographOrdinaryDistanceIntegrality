@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142622-F0A6-ConnectedCographOrdinaryDistanceIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give a necessary and sufficient characterization of finite connected cographs whose ordinary distance eigenvalues are all integers.\n\nThe Lean goal formalizes the following criterion in terms of the cotree. Every finite connected cograph $G$ admits a binary cotree $T$ with a single leaf or a join at the root. At each leaf put $(P,S)=(x,1)$ in $\\mathbb Z[x]^2$. At an internal node with child pairs $(P_L,S_L)$ and $(P_R,S_R)$, take $c=2$ for a disjoint union and $c=1$ for a join, and set\n$$\n\\begin{aligned}\nP&=P_LP_R-c^2S_LS_R,\\\\\nS&=S_LP_R+P_LS_R+2cS_LS_R.\n\\end{aligned}\n$$\nLet $P_T$ be the first polynomial at the root, let $n$ be the number of leaves, and set $B=2(n-1)$. Prove that for every such cotree of $G$, the ordinary distance spectrum of $G$ is integral if and only if\n$$\nP_T(x)\\ \\Bigm|\\ \\prod_{k=-B}^{B}(x-k)^n\\qquad\\text{in }\\mathbb Z[x].\n$$",
+          "title": "Ordinary distance integrality of connected cographs (Manna–Mandal–Tura, Open Problem 14.1)",
+          "value": "The criterion decides ordinary distance integrality using integer polynomial arithmetic on any binary cotree of a connected cograph."
+        },
+        "zh": {
+          "statement": "给出有限连通余图的普通距离特征值全为整数的充要刻画。\n\nLean 目标把这一要求具体化为以下余树判据。每个有限连通余图 $G$ 都可以用二叉余树 $T$ 表示，$T$ 为单叶树或根标为联结。在每片叶上取 $\\mathbb Z[x]^2$ 中的 $(P,S)=(x,1)$。设某内部节点的两个子节点对应 $(P_L,S_L)$ 和 $(P_R,S_R)$。该节点为不交并时取 $c=2$，为联结时取 $c=1$，定义\n$$\n\\begin{aligned}\nP&=P_LP_R-c^2S_LS_R,\\\\\nS&=S_LP_R+P_LS_R+2cS_LS_R.\n\\end{aligned}\n$$\n令 $P_T$ 为根上的第一个多项式，令 $n$ 为叶数，并取 $B=2(n-1)$。证明对 $G$ 的任意这种余树，$G$ 的普通距离谱为整谱当且仅当\n$$\nP_T(x)\\ \\Bigm|\\ \\prod_{k=-B}^{B}(x-k)^n\\qquad\\text{在 }\\mathbb Z[x]\\text{ 中}.\n$$",
+          "title": "连通余图的普通距离整谱刻画（Manna–Mandal–Tura 开放问题 14.1）",
+          "value": "该判据通过任意二叉余树上的整系数多项式运算判断连通余图的普通距离整谱性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "§14, Open Problem 14.1, printed p. 22, the last sentence as applied to the ordinary distance matrix of general cographs. The opening paragraph of §2 imposes connectivity for distance-type matrices.",
+        "path": "README.md",
+        "prior_credit": "Manna, Mandal, and Tura posed this characterization and gave the connected-cograph distance identity and local spectral results. TrureTuring’s registered_result treats the C-graph subclass through its creation-block quotient.\n\nManna、Mandal 和 Tura 提出该刻画问题，并给出连通余图的距离矩阵恒等式及局部谱结果。TrureTuring 的 registered_result 通过创建块商矩阵处理 C-图子类。",
+        "revision": "2b734ba5817b77a50ec89c6083096a0a3f32d902",
+        "sha256": "82aabb740931a0c4e37373b840813d1d76ebdbd2965cc32d8bb147709ae355ca"
+      },
+      "state": "preparing",
+      "target_digest": "2164360fac0281027aa23fe04f783bf6e068b56d685806ed6c5440dea1ecb9f0"
+    }
+  }
 }
