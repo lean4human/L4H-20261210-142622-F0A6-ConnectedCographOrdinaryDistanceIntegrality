@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The scope includes the one-vertex graph through the leaf constructor. A graph with an empty vertex type fails the connectivity assumption.",
+      "clause": "original-question-scope",
+      "conclusion": "The proposition gives an explicit necessary and sufficient condition for ordinary distance integrality and asserts existence of a cotree on which that condition can be evaluated.",
+      "definitions": "The induced path has four vertices, and the ordinary spectrum is that of the shortest-path matrix. The graph associated to a cotree is interpreted up to graph isomorphism.",
+      "dependencies": "Section 1.1 supplies the graph construction and Section 2 identifies the ordinary distance matrix. Proposition 2.6 supplies the connected root structure at order at least two.",
+      "hypotheses": "The two graph assumptions are connectivity and the absence of an induced P₄, as required by the distance convention in Section 2 and the cograph definition in Section 1.1.",
+      "nonvacuity": "The singleton is a finite connected cograph, and the existence conjunct ensures that each admissible graph has at least one valid representation for the test.",
+      "quantifiers": "The outer binders range over every finite vertex type and simple graph on it. An existential cotree and a universal claim over its valid representatives appear as separate conjuncts.",
+      "scope_and_credit": "The original branch was posed by Manna, Mandal, and Tura in 14.1. The polynomial criterion is the form of the proposed answer in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal entries are zero. In the one-vertex case the matrix has just that entry and its sole spectral value is the integer zero.",
+      "clause": "graph-and-spectrum",
+      "conclusion": "The spectrum predicate asks for integrality of each eigenvalue of the linear map of the ordinary distance matrix. Real symmetry gives a real spectrum.",
+      "definitions": "The path embedding preserves and reflects adjacency, so its absence excludes induced P₄. Matrix entries are shortest-path lengths cast to the reals.",
+      "dependencies": "The source defines D in Section 2 and studies its eigenvalues in Section 6. The Lean definitions use graph distance and the matrix action on finite vertex coordinates.",
+      "hypotheses": "Finite size comes from Fintype, graph simplicity and symmetry from SimpleGraph, and connectivity ensures the graph-distance entries are finite shortest-path lengths.",
+      "nonvacuity": "The graph hypotheses admit the singleton and larger connected cographs. The property of having an integral spectrum imposes a separate condition on these graphs.",
+      "quantifiers": "For every finite simple connected P₄-free graph, every real scalar satisfying the eigenvalue predicate must equal the real cast of some integer.",
+      "scope_and_credit": "The spectrum in the direct source question is ordinary distance. The survey attributes results on its local eigenvalues and interlacing in Section 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A leaf is a permitted root and carries exactly one vertex. The join and union nodes use two nonempty child leaf sets.",
+      "clause": "binary-cotree",
+      "conclusion": "The constructors implement the graph operations in the common assumptions. Every permissible cotree in the final target represents G by a graph isomorphism.",
+      "definitions": "The leaf carries Unit with the empty edge relation. An internal node has a sum of its child vertex types. Complementing the disjoint sum of their complements gives a join.",
+      "dependencies": "Section 1.1 gives the cotree characterization. Expanding each multiway union or join by the same binary operation preserves its graph, and Proposition 2.6 gives the join at the root.",
+      "hypotheses": "Trees are built from nonempty leaf sets. A union root disconnects its two nonempty sides, whereas a join root connects its two sides.",
+      "nonvacuity": "A leaf gives an admissible representation for a singleton. For graphs of order at least two the source join decomposition gives the connected-root case.",
+      "quantifiers": "For each graph meeting the hypotheses the target asks for at least one binary cotree with connected root and a graph isomorphism to G.",
+      "scope_and_credit": "The original survey gives the cotree representation. The binary interface is the formalized representation used for the general-cograph characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one leaf no combining operation is performed. An internal union subtree supplies cross distance two within the full connected root graph.",
+      "clause": "polynomial-recurrence",
+      "conclusion": "The first output subtracts the product of the two second components times the square of the cross distance. The second output has the two mixed products and the positive term with coefficient 2c.",
+      "definitions": "The leaf is (X, 1). The two child pairs enter the formulas in the stated order, and the coefficient C c is the constant polynomial for the cross distance.",
+      "dependencies": "Proposition 2.6 and equation (1) identify cross blocks of the full distance matrix. The existing verification notes explain the characteristic polynomial recurrence through block determinants.",
+      "hypotheses": "The two cross distances are 2 for a union and 1 for a join, read inside the connected full graph represented by the cotree.",
+      "nonvacuity": "The recurrence returns a pair at every finite node and does not require the integrality property to be known before computing the root polynomial.",
+      "quantifiers": "The recursive function supplies one pair for every subtree. The theorem uses the resulting pair for each cotree that represents the connected graph.",
+      "scope_and_credit": "The recurrence specifies the general cotree criterion used in the formalization. The survey supplies the structure and distance identity used by that criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one leaf, n is one and B is zero, giving the sole factor X and the same root polynomial. That case satisfies the test.",
+      "clause": "integer-root-divisibility",
+      "conclusion": "The first root polynomial is the divisor and the bounded product is the dividend. The concluding proposition uses this relation as the right-hand side of a biconditional.",
+      "definitions": "The root polynomial is the first component of the pair. The comparison polynomial takes the product of X minus the constant polynomial for k, in ℤ[X].",
+      "dependencies": "The two spectral implications use a characteristic polynomial identity, eigenvalue magnitude at most twice the number of other vertices, and multiplicity at most n.",
+      "hypotheses": "A cotree has at least one leaf, so the natural-number subtraction in n minus one has its usual nonnegative meaning and the endpoints are cast to integers.",
+      "nonvacuity": "The comparison polynomial is finite and is computed independently from the distances and eigenvalues once the leaf count is given. The root polynomial is computed from the labels.",
+      "quantifiers": "The product includes each integer k from minus B to B inclusive. The exponent on every factor is the leaf count n of the selected cotree.",
+      "scope_and_credit": "This bounded divisor gives the specific algorithmic form allowed by the original request for a necessary and sufficient ordinary-distance characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both languages include the single-leaf case. The factor at the lone index k equal to zero then has exponent one.",
+      "clause": "every-cotree-biconditional",
+      "conclusion": "The biconditional is exactly ordinary distance integrality of G equivalent to the divisibility of the bounded product by the first root polynomial of T.",
+      "definitions": "The Chinese wording identifies the same pairs, root polynomial, integer polynomial ring and bounded product as the English statement and the Lean definitions.",
+      "dependencies": "A graph isomorphism transports the shortest-path matrix by simultaneous permutation of rows and columns. This is the connection needed to compare all admitted representations.",
+      "hypotheses": "Both versions quantify over finite connected cographs. In Lean the isomorphism witness and the connected-root predicate are required for each representation.",
+      "nonvacuity": "The graph existence conjunct prevents vacuity of the universal implication over cotree representations. The accepted graph class itself contains a singleton.",
+      "quantifiers": "The statement first asserts an appropriate representation exists and then quantifies over every binary cotree with connected root and graph isomorphism to G.",
+      "scope_and_credit": "The Chinese and English mathematical scope is the ordinary-distance general-cograph branch from Manna, Mandal, and Tura. The distinct C-graph quotient branch is recorded under C97C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original distance convention admits the singleton. The fixed C-graph result also includes its connected one-block case.",
+      "clause": "source-attribution",
+      "conclusion": "The formal target gives the general ordinary-distance integrality characterization. The related fixed declaration gives the quotient criterion for graphs given by positive creation blocks.",
+      "definitions": "The manuscript uses ordinary shortest-path distance and a binary union and join representation. The related C-graph entry uses a creation sequence and its quotient.",
+      "dependencies": "The quote and its bibliographic dates come from arXiv:2611.06981v1. The C-graph statement and scope are independently recorded in the C97C admin and accepted proof records.",
+      "hypotheses": "The survey imposes connectivity on distance-type matrices in Section 2. The general P₄-free assumption comes from Section 1.1.",
+      "nonvacuity": "The full cotree quantifier includes graphs with branching on both sides of a join. The verification record gives a join of two disjoint-edge pairs as a concrete general case outside the creation-block class.",
+      "quantifiers": "The named open problem ranges over all connected cographs for ordinary distance, and the formal proposition quantifies over all finite simple graphs satisfying the graph hypotheses.",
+      "scope_and_credit": "The proposers are Pallabi Manna, Santanu Mandal, and Fernando C. Tura. The frozen manuscript gives Trureturing credit for the partial C-graph contribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88c8531c6b88326d582831aca817352a1287c79114d8b3fc74a94b8d9ec80a2e",
+  "repository": "lean4human/L4H-20261210-142622-F0A6-ConnectedCographOrdinaryDistanceIntegrality",
+  "reviewer_operation": "site-review-BLhqJMtpnrRHY7xN26oZx_SreqwgPIDvaVWgqUZbx-I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The survey asks for a necessary and sufficient characterization of integral spectra and extends that question in the last sentence of Open Problem 14.1 to several matrices and graph classes. The frozen target takes the ordinary-distance question for all finite connected cographs, using the connectivity convention in Section 2 and the cograph definition in Section 1.1. It retains every graph of that class, includes the singleton, requires a representation to exist, and gives the integrality equivalence for every valid binary cotree. The polynomial recurrence fixes the form of the answer. The creation-block quotient subquestion is separately posed in the final clause of 14.6 and already has a distinct registered target.",
+  "source_digest": "b2d1ab34059c661d38588c6b90cbe58deb768b6133b05a2eb52539d3474e96f2",
+  "target_id": "proposition"
+}
